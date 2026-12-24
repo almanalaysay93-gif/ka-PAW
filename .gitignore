@@ -1,0 +1,19 @@
+# Dependencies
+model/node_modules/
+
+# Local build/QA artifacts & backups
+.buildme/
+
+# Redundant extracted asset archives & zip files
+kaPAW-assets/
+kaPAW-icons/
+*.zip
+
+# Build / preview output
+_site/
+
+# OS / Python cache
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

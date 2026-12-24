@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Request a visit | kaPAW · Davao City</title>
+<link rel="icon" type="image/png" sizes="48x48" href="../icons/48/location.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=2.0">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="brand" href="index.html">kaPAW</a>
+  <button type="button" class="pet-toggle" hidden aria-label="Pause dog animation" data-pause="Pause dog animation" data-play="Play dog animation"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path class="i-pause" d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/><path class="i-play" d="M4 2l10 6-10 6z"/></svg></button>
+  <nav aria-label="Primary">
+    <a href="vet.html">Vet</a>
+    <a href="grooming.html">Grooming</a>
+    <a href="how.html">How it works</a>
+    <a href="shop.html">Shop</a>
+  </nav>
+  <a class="btn btn-sm" href="request.html" aria-current="page">Request a visit</a>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="request" id="request" aria-labelledby="req-h">
+  <h1 id="req-h">Request a visit</h1>
+  <p class="sub">Coverage: all of Davao City. We'll confirm or suggest another time.</p>
+  <form id="req-form" novalidate>
+    <p class="form-note">Prototype: this form does not send requests yet.</p>
+    <p class="form-note">All fields required.</p>
+    <label><span>Service <span aria-hidden="true">*</span></span>
+      <select name="service" required>
+        <option value="">Choose…</option>
+        <option value="vet">Veterinary home visit</option>
+        <option value="groom">Grooming home visit</option>
+      </select></label>
+    <div class="row">
+      <label><span>Preferred date <span aria-hidden="true">*</span></span> <input type="date" name="date" required></label>
+      <label><span>Preferred time <span aria-hidden="true">*</span></span> <input type="time" name="time" required></label>
+    </div>
+    <label><span>Address in Davao City <span aria-hidden="true">*</span></span> <input name="address" autocomplete="street-address" required></label>
+    <label><span>Mobile number <span aria-hidden="true">*</span></span> <input type="tel" name="phone" autocomplete="tel" required></label>
+    <p class="form-note">No payment until your visit is confirmed. Deposit amount shown when your visit is confirmed.</p>
+    <button class="btn" type="submit" disabled>Send request</button>
+    <p class="status" role="status" aria-live="polite"></p>
+  </form>
+</section>
+</main>
+
+<footer class="foot">
+  <p><strong>kaPAW</strong> · Pet care, right at your doorstep · Davao City, Philippines</p>
+</footer>
+<script src="main.js?v=2.0"></script>
+<script defer src="mascot.js?v=2.0"></script>
+</body>
+</html>
