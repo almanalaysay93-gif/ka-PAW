@@ -1,4 +1,4 @@
-// The Maltese runs to clicks and taps. It only listens: every click still does its normal job.
+// The Maltese follows the mouse, at a little distance, and runs to clicks and taps. It only listens: every click still does its normal job.
 import * as T from 'three'
 import { makeDog, pose } from './dog.js'
 
@@ -32,7 +32,8 @@ function start() {
   // Page position of the feet, px per model unit, velocity, facing
   const s = { x: 0, y: 0, u: 60, vx: 0, vy: 0, yaw: .25, phase: 0, run: 0, sit: 1, bow: 0, happy: 0, look: 0, lift: 0, pet: 0 }
   let home = !!box, goal = null, on = false, broken = false, frame = 0, last = 0, t = 0, arrived = -9, side = 1, buffer = 0, slow = 0, away = 0, down = null
-  let trick = null, nextTrick = 7, petUntil = -9, hearts = 0, spin = 0, mouseX = null
+  let trick = null, nextTrick = 7, petUntil = -9, hearts = 0, spin = 0
+  let mouse = null, chase = false, nextChase = 0, nextArrival = 0 // where the mouse is in the window; when to look at it again
 
   const homeSpot = () => { // only the home page has a podium
     if (!box) return null
@@ -71,8 +72,9 @@ function start() {
     return weight === 40 || (weight === 1 ? dx > 20 && dy > .4 * (b - top) : dx * dy > .5 * (r - l) * (b - top))
   })
   // The nearest spot to (x, y) that hides nothing. If no spot in view is free: out of sight
-  function settle(x, y, care = 1500) { // care: how far it goes to avoid even slight touches
+  function settle(x, y, care = 1500, keep) { // care: how far it goes to avoid even slight touches. keep: space to leave free
     const u = smallU(), w = u * .98, h = u * TALL, v = view(), blocks = obstacles()
+    if (keep) blocks.push(keep)
     const left = w + 4, right = document.documentElement.clientWidth - w - 4, high = v.top + h + 6, low = Math.max(high, v.bottom - 12)
     let best = null
     const consider = (px, py, spare) => {
@@ -121,6 +123,22 @@ function start() {
     }
     wake()
   }
+  // The mouse holds a treat: go near it, never on it. False: ask again later
+  const SPACE = 64 // px between the dog and the mouse
+  const around = (x, y) => [x - SPACE, y - SPACE, x + SPACE, y + SPACE, 40]
+  const inBox = (x, y) => { const b = box?.getBoundingClientRect(); return !!b && x > b.left && x < b.right && y > b.top && y < b.bottom }
+  function follow() {
+    if (trick || t < petUntil) return false
+    if (!mouse || formBusy() || document.querySelector('dialog[open]')) return true
+    if (inBox(mouse.x, mouse.y)) { if (!home && !goal?.home) go(homeSpot()); return true }
+    const x = mouse.x + scrollX, y = mouse.y + scrollY, u = smallU(), p = goal || s, moved = home || away || goal?.home
+    // Close enough: stay, so that the mouse can come and pet it
+    if (!moved && Math.abs(x - p.x) < u * .62 + SPACE * 2 && y > p.y - u * TALL - SPACE * 1.5 && y < p.y + SPACE * 1.5) return true
+    const from = home ? homeSpot().x : s.x, spot = settle(x + (x < from ? 1 : -1) * (u * .62 + SPACE + 6), y + u * TALL * .5, 1500, around(x, y))
+    if (spot.hide || !moved && Math.hypot(spot.x - p.x, spot.y - p.y) < 30) return true
+    go(Object.assign(spot, { quiet: true }))
+    return true
+  }
   const visible = p => { const v = view(); return p.y > v.top + 20 && p.y - s.u * TALL < v.bottom - 20 }
 
   // Back to the hero if it is on screen, or run to a free spot in view: after scrolling away, after
@@ -154,6 +172,7 @@ function start() {
   function step(now) {
     frame = 0
     const raw = (now - last) / 1000, dt = clamp(raw, 0, .05); last = now; t += dt
+    if (chase && t > nextChase) { nextChase = t + .15; chase = !follow() }
     // (raw can be negative: a frame's timestamp may predate a slow first draw)
     // Too slow for this device: draw fewer pixels
     if (raw < .3) slow = raw > .034 ? slow + 1 : Math.max(0, slow - 1)
@@ -169,8 +188,9 @@ function start() {
       if (d < Math.max(5, speed * dt * 1.2)) {
         s.x = goal.x; s.y = goal.y; s.vx = s.vy = 0; s.u = goal.u; arrived = t; side = dx < 0 ? -1 : 1; away = goal.hide ? 1 : 0
         if (goal.home) { home = true; box.append(runner) }
+        const quiet = goal.quiet && t < nextArrival // no trick at every stop while the mouse wanders
         goal = null; nextTrick = t + 7
-        if (!away) play()
+        if (!away && !quiet) { play(); nextArrival = t + 5 }
       } else { s.x += s.vx * dt; s.y += s.vy * dt; face = Math.atan2(s.vx, s.vy * .75) }
     }
     const since = t - arrived, petted = t < petUntil
@@ -189,7 +209,7 @@ function start() {
     s.bow = damp(s.bow, trick?.kind === 'bow' ? 1 : 0, 10, dt)
     s.happy = damp(s.happy, trick || since < 2.6 ? 1 : 0, 5, dt)
     s.sit = damp(s.sit, !goal && !trick ? 1 : 0, 8, dt)
-    s.look = damp(s.look, goal ? 0 : since < 1.2 ? 0 : petted ? 0 : mouseX !== null ? clamp((mouseX - (home ? homeSpot().x : s.x) + scrollX) / 500, -.6, .6) : .45 * Math.sin(t * .7) * Math.sin(t * .23 + 1), 5, dt)
+    s.look = damp(s.look, goal ? 0 : since < 1.2 ? 0 : petted ? 0 : mouse ? clamp((mouse.x - (home ? homeSpot().x : s.x) + scrollX) / 500, -.6, .6) : .45 * Math.sin(t * .7) * Math.sin(t * .23 + 1), 5, dt)
     draw()
     if (on && (goal || (!away && !document.hidden && (home ? visible(homeSpot()) : visible(s))))) wake()
   }
@@ -210,6 +230,7 @@ function start() {
     if (broken) return
     on = !reduce.matches
     if (still) still.hidden = on
+    if (!on) document.documentElement.classList.remove('treat', 'can-pet')
     if (on) {
       home = !!box; goal = null; away = 0; s.sit = 1; s.run = s.bow = 0; s.yaw = .22; (box || layer).append(runner)
       if (!box) { // other pages: run in from the left
@@ -224,6 +245,7 @@ function start() {
   function fail() {
     broken = true; on = false; cancelAnimationFrame(frame)
     runner.remove(); layer.remove(); if (still) still.hidden = false
+    document.documentElement.classList.remove('treat', 'can-pet')
   }
   canvas.addEventListener('webglcontextlost', fail)
   reduce.addEventListener('change', show)
@@ -233,11 +255,13 @@ function start() {
   // pointerup instead of click: iPhones send no click for taps on plain page areas
   addEventListener('pointerdown', e => { down = e.isPrimary && !e.button ? [e.clientX, e.clientY] : null }, { passive: true })
   addEventListener('pointermove', e => {
-    if (e.pointerType === 'mouse') mouseX = e.clientX
+    if (on && e.pointerType === 'mouse') { mouse = { x: e.clientX, y: e.clientY }; chase = true; document.documentElement.classList.add('treat'); wake() }
     const hit = over(e)
     document.documentElement.classList.toggle('can-pet', hit && !e.target.closest?.('a,button,input,select,label'))
     if (hit && e.buttons) pet(e) // stroking
   }, { passive: true })
+  // The mouse left the window: back to the podium if it is in view
+  document.documentElement.addEventListener('mouseleave', () => { mouse = null; chase = false; const h = homeSpot(); if (on && !home && h && visible(h) && !formBusy()) go(h) })
   // Stroking must not drag a picture or select text
   addEventListener('mousedown', e => { if (over(e) && !e.target.closest?.('a,button,input,select,label')) e.preventDefault() })
   addEventListener('pointercancel', () => { down = null }, { passive: true })
@@ -249,9 +273,9 @@ function start() {
     if (over(e) && !e.target.closest?.('a,button,input,select,label')) { pet(e); return }
     const h = homeSpot(), x = e.clientX + scrollX, y = e.clientY + scrollY
     try {
-      const b = box?.getBoundingClientRect()
-      const atHome = b && e.clientX > b.left && e.clientX < b.right && e.clientY > b.top && e.clientY < b.bottom
-      go(atHome ? h : settle(x, y + smallU() * .4))
+      if (inBox(e.clientX, e.clientY)) go(h)
+      else if (e.pointerType !== 'mouse') go(settle(x, y + smallU() * .4))
+      else go(settle(x + (x < (home ? h.x : s.x) ? 1 : -1) * (smallU() * .62 + SPACE + 6), y + smallU() * TALL * .5, 1500, around(x, y)))
     } catch (err) { fail(err) }
   }, { passive: true })
 
@@ -260,7 +284,7 @@ function start() {
     comeAlong()
   }, 260) }
   const reshaped = () => { later() } // the page changed shape
-  addEventListener('scroll', later, { passive: true })
+  addEventListener('scroll', () => { chase = !!mouse; later() }, { passive: true })
   addEventListener('resize', () => { if (!home && !goal && !away) s.x = clamp(s.x, 40, innerWidth - 40); reshaped() })
   if (window.ResizeObserver) new ResizeObserver(reshaped).observe(document.body) // text added or removed, such as the form's message
   document.addEventListener('visibilitychange', wake)
