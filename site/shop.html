@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=2.1">
-<link rel='stylesheet' href='shop.css'>
-<script defer src='shop.js'></script>
+<link rel='stylesheet' href='shop.css?v=3'>
+<script defer src='shop.js?v=3'></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -30,7 +30,7 @@
 <main id="main" tabindex="-1">
 <section class="catalog" id="shop" aria-labelledby="shop-h">
   <header><div><h1 id="shop-h">Shop for your pet</h1>
-  <p><strong>Catalog preview</strong> · Sample products and prices. Ordering is currently unavailable.</p>
+  <p><strong>Catalog preview</strong> · Sample products and prices. Try checkout without placing an order or paying.</p>
   <p>Delivery options at launch include Davao City delivery or drop-off during a home visit.</p></div>
   <img src="../assets/basket.png" width="144" height="144" alt=""></header>
   <div class="tools">
@@ -129,6 +129,19 @@
     </article>
   </div>
 </section>
+<button class="cart-open" type="button" aria-haspopup="dialog" aria-live="polite">Cart (0)</button>
+<dialog id="bag" aria-labelledby="bag-title">
+  <div class="bag-head"><h2 id="bag-title">Your cart</h2><button id="close-bag">Close</button></div>
+  <div id="lines"></div>
+  <p id="subtotal" aria-live="polite"></p>
+  <div id="review" hidden>
+    <label for="delivery">Delivery method</label>
+    <select id="delivery"><option>Davao City delivery</option><option>With a scheduled home visit</option></select>
+    <p>Demo only. No payment, order or delivery will be processed.</p>
+    <button id="edit-bag">Edit cart</button>
+  </div>
+  <button id="next-step">Demo checkout</button>
+</dialog>
 </main>
 
 <footer class="foot">
