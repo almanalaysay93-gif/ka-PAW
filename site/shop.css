@@ -36,3 +36,26 @@
 #delivery{display:block;width:100%;margin-top:.4rem}
 #bag #next-step{background:var(--orange);color:var(--ink);margin-top:1rem;width:100%}
 @media(max-width:850px){.cart-open{bottom:calc(5.4rem + env(safe-area-inset-bottom))}.catalog{padding-bottom:10rem}}
+.item,#details,#bag{border:0;border-radius:26px;box-shadow:inset 4px 5px 8px #fff,inset -5px -6px 12px #164b4810,0 9px 19px -8px #164b4838}
+.item{position:relative;padding-top:.6rem}
+.item .add-item::after{content:"";position:absolute;inset:0;border-radius:26px}
+.item:focus-within{outline:3px solid var(--teal);outline-offset:3px}
+.add-item,.filters button,.cart-open,#options button{box-shadow:inset 2px 3px 4px #ffffff75,inset -3px -4px 6px #164b4824,0 4px 8px #164b481a}
+.item:hover .add-item,#buy{background:var(--orange);color:var(--ink)}
+#details{position:relative;width:min(94vw,850px);max-height:90dvh;background:var(--cream);color:var(--ink);padding:0}
+#details::backdrop{background:#092b2999}
+#dismiss{position:sticky;top:10px;float:right;z-index:1;margin:10px 10px -54px 0;width:44px;height:44px;border:0;border-radius:50%;background:var(--teal);color:white;font-size:1.6rem;cursor:pointer}
+.detail-layout{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:2rem;gap:2rem;clear:both}
+#large-photo{background:white;border-radius:22px;text-align:center;overflow:hidden;color:var(--teal);padding:.5rem}
+.specs{min-width:0}
+#department{font-weight:700;color:var(--teal);display:block;padding-right:32px}
+#product-name{font-size:clamp(1.55rem,3vw,2.1rem);margin:.4rem 0}
+#unit-price{font-size:1.35rem;color:var(--teal)}
+.specs p{margin:.55rem 0;font-size:.97rem}
+#options fieldset{padding:0;border:0;margin:.65rem 0;min-width:0}
+#options legend{font-size:.9rem;font-weight:bold}
+#options button{border:2px solid transparent;background:white;color:var(--ink);border-radius:16px;min-height:44px;margin:.25rem .3rem 0 0;padding:.4rem .7rem;font:600 .88rem var(--sans);cursor:pointer}
+#options button[style]::before{content:"";background:var(--swatch);width:1rem;height:1rem;display:inline-block;border-radius:50%;vertical-align:middle;margin-right:.4rem;border:1px solid #20333044}
+#options [aria-pressed=true]{border-color:var(--teal);background:#e0f0e7}
+#buy{width:100%;min-height:48px}
+@media(max-width:680px){.detail-layout{grid-template-columns:1fr;padding:1rem;gap:1rem}#large-photo{width:min(100%,310px);margin:auto}.specs{padding:0 .25rem}}
