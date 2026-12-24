@@ -1,3 +1,13 @@
+// The 3D dog is the heaviest file: fetch it last, and never for people who asked for less motion or less data
+{
+  const dog = document.currentScript.dataset.dog, still = matchMedia('(prefers-reduced-motion: reduce)');
+  const fetchDog = () => {
+    if (still.matches || navigator.connection?.saveData) return;
+    still.removeEventListener('change', fetchDog);
+    document.body.append(Object.assign(document.createElement('script'), { src: dog }));
+  };
+  addEventListener('load', () => { still.addEventListener('change', fetchDog); fetchDog(); });
+}
 (() => {
   const reduce = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   const hasIO = 'IntersectionObserver' in window;

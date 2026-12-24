@@ -155,6 +155,7 @@ function renderBag(checkout = false) {
     updateCart()
     review.hidden = true
     document.querySelector('#bag-title').textContent = 'Demo complete'
+    subtotal.textContent = ''
     lines.textContent = method + ' · No order was sent or payment taken.'
     next.textContent = 'Continue shopping'
     next.onclick = () => bag.close()
@@ -219,6 +220,7 @@ for (const listing of listings) {
   view.setAttribute('aria-haspopup','dialog')
 }
 openBag.onclick = () => { renderBag(); bag.showModal() }
+openBag.hidden = false
 document.querySelector('#close-bag').onclick = () => bag.close()
 document.querySelector('#edit-bag').onclick = () => { renderBag(); next.focus() }
 updateCart()

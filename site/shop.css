@@ -59,3 +59,5 @@
 #options [aria-pressed=true]{border-color:var(--teal);background:#e0f0e7}
 #buy{width:100%;min-height:48px}
 @media(max-width:680px){.detail-layout{grid-template-columns:1fr;padding:1rem;gap:1rem}#large-photo{width:min(100%,310px);margin:auto}.specs{padding:0 .25rem}}
+/* Room for the cart button below the last line of the page */
+@media(max-width:850px){.foot{padding-bottom:calc(9.5rem + env(safe-area-inset-bottom))}}

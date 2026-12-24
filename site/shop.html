@@ -6,13 +6,15 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Shop for your pet | kaPAW · Davao City</title>
 <link rel="icon" type="image/png" sizes="48x48" href="../icons/48/location.png">
+<link rel="preload" as="image" href="scenes/shop-s.webp" media="(max-width:820px)" fetchpriority="high">
+<link rel="preload" as="image" href="scenes/shop.webp" media="(min-width:821px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=2.5">
-<link rel='stylesheet' href='shop.css?v=4'>
-<script defer src='shop.js?v=4'></script>
-<link rel="stylesheet" href="scenes.css?v=1">
+<link rel='stylesheet' href='shop.css?v=5'>
+<script defer src='shop.js?v=5'></script>
+<link rel="stylesheet" href="scenes.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -32,7 +34,7 @@
   <header><div><h1 id="shop-h">Shop for your pet</h1>
   <p><strong>Catalog preview</strong> · Sample products and prices. Try checkout without placing an order or paying.</p>
   <p>Delivery options at launch include Davao City delivery or drop-off during a home visit.</p></div>
-  <img src="../assets/basket.png" width="144" height="144" alt=""></header>
+  <img src="../assets/webp/basket.webp" width="144" height="144" alt=""></header>
   <div class="tools">
     <input id="search" type="search" placeholder="Search by product, color or size" aria-label="Search products">
     <select id="sort" aria-label="Sort products"><option value="featured">Featured</option><option value="1">Price, low to high</option><option value="-1">Price, high to low</option></select>
@@ -48,88 +50,88 @@
   <div class="results"><span id="count" role="status">20 products</span><button id="reset" hidden>Clear filters</button></div>
   <div class="shelf">
     <article class="item" data-category="Cat litter" data-price="249">
-      <div class="photo" aria-hidden="true" style="background-image:url(products/litter.jpg);background-position:0% 0%"></div>
+      <div class="photo" aria-hidden="true" style="background-image:url(products/litter.webp);background-position:0% 0%"></div>
       <h2>Clumping Tofu Cat Litter</h2><small>Unscented · 6 L</small><strong>₱249</strong>
     </article>
     <article class="item" data-category="Collars &amp; leads" data-price="299">
-      <div class="photo" aria-hidden="true" style="background-image:url(products/walk.jpg);background-position:0% 0%"></div>
+      <div class="photo" aria-hidden="true" style="background-image:url(products/walk.webp);background-position:0% 0%"></div>
       <h2>Paw Charm Dog Collar</h2><small>Teal · 28–38 cm</small><strong>₱299</strong>
     </article>
     <article class="item" data-category="Bowls &amp; dishes" data-price="329">
-      <div class="photo" aria-hidden="true" style="background-image:url(products/bowls.jpg);background-position:0% 0%"></div>
+      <div class="photo" aria-hidden="true" style="background-image:url(products/bowls.webp);background-position:0% 0%"></div>
       <h2>Ceramic Feeding Dish</h2><small>Sage · 450 ml</small><strong>₱329</strong>
     </article>
     <article class="item" data-category="Food &amp; treats" data-price="479">
-      <div class="photo" aria-hidden="true" style="background-image:url(products/food.jpg);background-position:0% 0%"></div>
+      <div class="photo" aria-hidden="true" style="background-image:url(products/food.webp);background-position:0% 0%"></div>
       <h2>Chicken &amp; Rice Dog Kibble</h2><small>Adult dogs · 1.5 kg</small><strong>₱479</strong>
     </article>
     <article class="item" data-category="Toys &amp; gifts" data-price="269">
-      <div class="photo" aria-hidden="true" style="background-image:url(products/play.jpg);background-position:0% 0%"></div>
+      <div class="photo" aria-hidden="true" style="background-image:url(products/play.webp);background-position:0% 0%"></div>
       <h2>Teddy Bear Plush</h2><small>Dog toy · 18 cm</small><strong>₱269</strong>
     </article>
     <article class="item" data-category="Cat litter" data-price="269">
-      <div class="photo" aria-hidden="true" style="background-image:url(products/litter.jpg);background-position:100% 0%"></div>
+      <div class="photo" aria-hidden="true" style="background-image:url(products/litter.webp);background-position:100% 0%"></div>
       <h2>Lavender Tofu Cat Litter</h2><small>Fine pellets · 6 L</small><strong>₱269</strong>
     </article>
     <article class="item" data-category="Collars &amp; leads" data-price="249">
-      <div class="photo" aria-hidden="true" style="background-image:url(products/walk.jpg);background-position:100% 0%"></div>
+      <div class="photo" aria-hidden="true" style="background-image:url(products/walk.webp);background-position:100% 0%"></div>
       <h2>Classic Buckle Dog Collar</h2><small>Tangerine · 32–42 cm</small><strong>₱249</strong>
     </article>
     <article class="item" data-category="Bowls &amp; dishes" data-price="279">
-      <div class="photo" aria-hidden="true" style="background-image:url(products/bowls.jpg);background-position:100% 0%"></div>
+      <div class="photo" aria-hidden="true" style="background-image:url(products/bowls.webp);background-position:100% 0%"></div>
       <h2>Maze Slow Feeder</h2><small>Orange · 20 cm</small><strong>₱279</strong>
     </article>
     <article class="item" data-category="Food &amp; treats" data-price="59">
-      <div class="photo" aria-hidden="true" style="background-image:url(products/food.jpg);background-position:100% 0%"></div>
+      <div class="photo" aria-hidden="true" style="background-image:url(products/food.webp);background-position:100% 0%"></div>
       <h2>Tuna in Gravy</h2><small>Wet cat food · 85 g</small><strong>₱59</strong>
     </article>
     <article class="item" data-category="Toys &amp; gifts" data-price="149">
-      <div class="photo" aria-hidden="true" style="background-image:url(products/play.jpg);background-position:100% 0%"></div>
+      <div class="photo" aria-hidden="true" style="background-image:url(products/play.webp);background-position:100% 0%"></div>
       <h2>Knotted Cotton Tug</h2><small>Dog rope toy · 25 cm</small><strong>₱149</strong>
     </article>
     <article class="item" data-category="Cat litter" data-price="395">
-      <div class="photo" aria-hidden="true" style="background-image:url(products/litter.jpg);background-position:0% 100%"></div>
+      <div class="photo" aria-hidden="true" style="background-image:url(products/litter.webp);background-position:0% 100%"></div>
       <h2>Low-entry Litter Tray</h2><small>Peach · 42 × 32 cm</small><strong>₱395</strong>
     </article>
     <article class="item" data-category="Collars &amp; leads" data-price="159">
-      <div class="photo" aria-hidden="true" style="background-image:url(products/walk.jpg);background-position:0% 100%"></div>
+      <div class="photo" aria-hidden="true" style="background-image:url(products/walk.webp);background-position:0% 100%"></div>
       <h2>Bell Cat Collar</h2><small>Rose pink · 19–27 cm</small><strong>₱159</strong>
     </article>
     <article class="item" data-category="Bowls &amp; dishes" data-price="749">
-      <div class="photo" aria-hidden="true" style="background-image:url(products/bowls.jpg);background-position:0% 100%"></div>
+      <div class="photo" aria-hidden="true" style="background-image:url(products/bowls.webp);background-position:0% 100%"></div>
       <h2>Twin Ceramic Bowls</h2><small>Bamboo stand · 2 × 350 ml</small><strong>₱749</strong>
     </article>
     <article class="item" data-category="Food &amp; treats" data-price="189">
-      <div class="photo" aria-hidden="true" style="background-image:url(products/food.jpg);background-position:0% 100%"></div>
+      <div class="photo" aria-hidden="true" style="background-image:url(products/food.webp);background-position:0% 100%"></div>
       <h2>Mini Bone Biscuits</h2><small>Dog treats · 250 g</small><strong>₱189</strong>
     </article>
     <article class="item" data-category="Toys &amp; gifts" data-price="79">
-      <div class="photo" aria-hidden="true" style="background-image:url(products/play.jpg);background-position:0% 100%"></div>
+      <div class="photo" aria-hidden="true" style="background-image:url(products/play.webp);background-position:0% 100%"></div>
       <h2>Felt Mouse</h2><small>Cat toy · 8 cm</small><strong>₱79</strong>
     </article>
     <article class="item" data-category="Cat litter" data-price="89">
-      <div class="photo" aria-hidden="true" style="background-image:url(products/litter.jpg);background-position:100% 100%"></div>
+      <div class="photo" aria-hidden="true" style="background-image:url(products/litter.webp);background-position:100% 100%"></div>
       <h2>Slotted Litter Scoop</h2><small>Mint · 26 cm</small><strong>₱89</strong>
     </article>
     <article class="item" data-category="Collars &amp; leads" data-price="349">
-      <div class="photo" aria-hidden="true" style="background-image:url(products/walk.jpg);background-position:100% 100%"></div>
+      <div class="photo" aria-hidden="true" style="background-image:url(products/walk.webp);background-position:100% 100%"></div>
       <h2>Braided Dog Leash</h2><small>Denim blue · 1.5 m</small><strong>₱349</strong>
     </article>
     <article class="item" data-category="Bowls &amp; dishes" data-price="179">
-      <div class="photo" aria-hidden="true" style="background-image:url(products/bowls.jpg);background-position:100% 100%"></div>
+      <div class="photo" aria-hidden="true" style="background-image:url(products/bowls.webp);background-position:100% 100%"></div>
       <h2>Collapsible Travel Bowl</h2><small>Blue silicone · 500 ml</small><strong>₱179</strong>
     </article>
     <article class="item" data-category="Food &amp; treats" data-price="119">
-      <div class="photo" aria-hidden="true" style="background-image:url(products/food.jpg);background-position:100% 100%"></div>
+      <div class="photo" aria-hidden="true" style="background-image:url(products/food.webp);background-position:100% 100%"></div>
       <h2>Salmon Cat Bites</h2><small>Cat treats · 60 g</small><strong>₱119</strong>
     </article>
     <article class="item" data-category="Toys &amp; gifts" data-price="449">
-      <div class="photo" aria-hidden="true" style="background-image:url(products/play.jpg);background-position:100% 100%"></div>
+      <div class="photo" aria-hidden="true" style="background-image:url(products/play.webp);background-position:100% 100%"></div>
       <h2>Birthday Treat Box</h2><small>Dog treats · 5 pieces</small><strong>₱449</strong>
     </article>
   </div>
 </section>
-<button class="cart-open" type="button" aria-haspopup="dialog" aria-live="polite">Cart (0)</button>
+<button class="cart-open" type="button" hidden aria-haspopup="dialog" aria-live="polite">Cart (0)</button>
 <dialog id="details" aria-labelledby="product-name">
   <button id="dismiss" aria-label="Close product details">×</button>
   <div class="detail-layout">
@@ -162,7 +164,6 @@
   <p><strong>kaPAW</strong> · Pet care, right at your doorstep · Davao City, Philippines</p>
 </footer>
 <div class="mbar"><a class="btn" href="request.html">Request a visit</a></div>
-<script src="main.js?v=2.0"></script>
-<script defer src="mascot.js?v=2.6"></script>
+<script src="main.js?v=2.1" data-dog="mascot.js?v=2.6"></script>
 </body>
 </html>
