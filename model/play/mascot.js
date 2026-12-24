@@ -2,14 +2,14 @@
 import * as T from 'three'
 import { makeDog, pose } from './dog.js'
 
-const box = document.querySelector('.maltese'), still = box?.querySelector('img'), button = document.querySelector('.pet-toggle')
+const box = document.querySelector('.maltese'), still = box?.querySelector('img')
 const form = document.getElementById('req-form'), header = document.querySelector('.nav')
 const reduce = matchMedia('(prefers-reduced-motion: reduce)')
 const HALF = 1.9, FEET = .8, TALL = 2.75 // canvas half width, room under the feet and dog height, in model units
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt))
 
 function start() {
-  if (!button || navigator.connection?.saveData) return
+  if (navigator.connection?.saveData) return
   const probe = document.createElement('canvas').getContext('webgl2')
   if (!probe) return
   probe.getExtension('WEBGL_lose_context')?.loseContext()
@@ -31,9 +31,7 @@ function start() {
 
   // Page position of the feet, px per model unit, velocity, facing
   const s = { x: 0, y: 0, u: 60, vx: 0, vy: 0, yaw: .25, phase: 0, run: 0, sit: 1, bow: 0, happy: 0, look: 0, lift: 0, pet: 0 }
-  // The pause choice follows the visitor from page to page (this tab only)
-  const memory = { get: () => { try { return sessionStorage.getItem('dog-paused') === '1' } catch { return false } }, set: v => { try { sessionStorage.setItem('dog-paused', v ? '1' : '0') } catch {} } }
-  let home = !!box, goal = null, paused = memory.get(), on = false, broken = false, frame = 0, last = 0, t = 0, arrived = -9, side = 1, buffer = 0, slow = 0, away = 0, down = null
+  let home = !!box, goal = null, on = false, broken = false, frame = 0, last = 0, t = 0, arrived = -9, side = 1, buffer = 0, slow = 0, away = 0, down = null
   let trick = null, nextTrick = 7, petUntil = -9, hearts = 0, spin = 0, mouseX = null
 
   const homeSpot = () => { // only the home page has a podium
@@ -96,7 +94,7 @@ function start() {
     trick = { kind, from: t, long: { bow: .95, jump: .95, spin: .7, spin2: 1.25 }[kind] }
   }
   const over = e => { // is the pointer on the dog?
-    if (!on || paused || goal || away) return false
+    if (!on || goal || away) return false
     const p = home ? homeSpot() : s, x = e.clientX + scrollX - p.x, y = p.y - e.clientY - scrollY
     return Math.abs(x) < p.u * .72 && y > -p.u * .1 && y < p.u * TALL
   }
@@ -128,7 +126,7 @@ function start() {
   // Back to the hero if it is on screen, or run to a free spot in view: after scrolling away, after
   // waiting out of sight, or when the page has changed shape under the dog
   function comeAlong() {
-    if (!on || paused || home) return
+    if (!on || home) return
     const p = goal || s, here = visible(p) && !(goal ? goal.hide : away), busy = formBusy()
     if (here && !(busy && !goal) && (p.home || !hides(p, obstacles()))) return
     const h = homeSpot(), v = view()
@@ -193,10 +191,10 @@ function start() {
     s.sit = damp(s.sit, !goal && !trick ? 1 : 0, 8, dt)
     s.look = damp(s.look, goal ? 0 : since < 1.2 ? 0 : petted ? 0 : mouseX !== null ? clamp((mouseX - (home ? homeSpot().x : s.x) + scrollX) / 500, -.6, .6) : .45 * Math.sin(t * .7) * Math.sin(t * .23 + 1), 5, dt)
     draw()
-    if (!paused && on && (goal || (!away && !document.hidden && (home ? visible(homeSpot()) : visible(s))))) wake()
+    if (on && (goal || (!away && !document.hidden && (home ? visible(homeSpot()) : visible(s))))) wake()
   }
   function wake() {
-    if (frame || paused || !on || document.hidden) return
+    if (frame || !on || document.hidden) return
     if (performance.now() - last > 100) last = performance.now()
     frame = requestAnimationFrame(safe)
   }
@@ -212,13 +210,12 @@ function start() {
     if (broken) return
     on = !reduce.matches
     if (still) still.hidden = on
-    button.hidden = !on; label()
     if (on) {
       home = !!box; goal = null; away = 0; s.sit = 1; s.run = s.bow = 0; s.yaw = .22; (box || layer).append(runner)
-      if (!box) { // other pages: run in from the left, or sit there already if paused
+      if (!box) { // other pages: run in from the left
         const v = view(), spot = settle(innerWidth * .85, v.top + (v.bottom - v.top) * .8, 9000)
         put(spot)
-        if (!paused && !away) { s.x = -spot.u * 2; s.sit = 0; goal = spot }
+        if (!away) { s.x = -spot.u * 2; s.sit = 0; goal = spot }
       }
       draw(); wake()
     }
@@ -226,19 +223,12 @@ function start() {
   }
   function fail() {
     broken = true; on = false; cancelAnimationFrame(frame)
-    runner.remove(); layer.remove(); if (still) still.hidden = false; button.hidden = true
+    runner.remove(); layer.remove(); if (still) still.hidden = false
   }
   canvas.addEventListener('webglcontextlost', fail)
   reduce.addEventListener('change', show)
 
-  function label() {
-    button.classList.toggle('paused', paused)
-    button.setAttribute('aria-label', paused ? button.dataset.play : button.dataset.pause)
-  }
-  button.addEventListener('click', () => {
-    paused = !paused; memory.set(paused); label()
-    if (paused) { cancelAnimationFrame(frame); frame = 0 } else { wake(); comeAlong() }
-  })
+
 
   // pointerup instead of click: iPhones send no click for taps on plain page areas
   addEventListener('pointerdown', e => { down = e.isPrimary && !e.button ? [e.clientX, e.clientY] : null }, { passive: true })
@@ -252,9 +242,9 @@ function start() {
   addEventListener('mousedown', e => { if (over(e) && !e.target.closest?.('a,button,input,select,label')) e.preventDefault() })
   addEventListener('pointercancel', () => { down = null }, { passive: true })
   addEventListener('pointerup', e => {
-    if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 10 || button.contains(e.target)) return
+    if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 10) return
     down = null
-    if (!on || paused) return
+    if (!on) return
     // A click on the dog is a pat; a link or field under it still wins
     if (over(e) && !e.target.closest?.('a,button,input,select,label')) { pet(e); return }
     const h = homeSpot(), x = e.clientX + scrollX, y = e.clientY + scrollY
@@ -265,20 +255,18 @@ function start() {
     } catch (err) { fail(err) }
   }, { passive: true })
 
-  let timer, bent = false
+  let timer
   const later = () => { wake(); clearTimeout(timer); timer = setTimeout(() => {
-    // A paused dog that now hides something is put down elsewhere, without a run
-    if (bent && on && paused && !home && !away && hides(s, obstacles())) { put(settle(s.x, s.y, 9000)); draw() }
-    bent = false; comeAlong()
+    comeAlong()
   }, 260) }
-  const reshaped = () => { bent = true; later() } // the page changed shape
+  const reshaped = () => { later() } // the page changed shape
   addEventListener('scroll', later, { passive: true })
-  addEventListener('resize', () => { if (!home && !goal && !away) s.x = clamp(s.x, 40, innerWidth - 40); if (on && paused) draw(); reshaped() })
+  addEventListener('resize', () => { if (!home && !goal && !away) s.x = clamp(s.x, 40, innerWidth - 40); reshaped() })
   if (window.ResizeObserver) new ResizeObserver(reshaped).observe(document.body) // text added or removed, such as the form's message
   document.addEventListener('visibilitychange', wake)
-  form?.addEventListener('focusin', () => { if (on && !paused && !home) setTimeout(() => go(settle(s.x, s.y)), 60) })
+  form?.addEventListener('focusin', () => { if (on && !home) setTimeout(() => go(settle(s.x, s.y)), 60) })
   form?.addEventListener('focusout', () => setTimeout(() => { if (!formBusy()) comeAlong() }, 200))
   show()
 }
-const begin = () => { try { start() } catch (e) { still && (still.hidden = false); button && (button.hidden = true) } }
+const begin = () => { try { start() } catch (e) { still && (still.hidden = false) } }
 document.readyState === 'complete' ? begin() : addEventListener('load', begin)
