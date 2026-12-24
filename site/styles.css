@@ -10,7 +10,8 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:4.4rem}
 /* Side insets: viewport-fit=cover would otherwise put text under a phone notch in landscape */
-body{margin:0;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left);background:var(--cream);color:var(--ink);font:400 1.0625rem/1.6 var(--sans)}
+body{margin:0;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left);background:var(--cream);color:var(--ink);font:400 1.0625rem/1.6 var(--sans);caret-color:transparent}
+input,textarea,select,[contenteditable]{caret-color:auto}
 img{max-width:100%;height:auto}
 h1,h2,h3{font-family:var(--serif);color:var(--teal);line-height:1.1;margin:0 0 .5em}
 h1{font-size:clamp(2.4rem,6vw,4.4rem);letter-spacing:-.02em}
