@@ -40,7 +40,7 @@ function start() {
     const b = box.getBoundingClientRect()
     return { x: b.left + scrollX + b.width * .5, y: b.top + scrollY + b.height * .925, u: b.height * .92 / TALL, home: true }
   }
-  const smallU = () => (innerWidth <= 820 ? 94 : 164) / TALL
+  const smallU = () => (innerWidth <= 820 ? 130 : 230) / TALL
   const view = () => ({ top: scrollY + (header?.offsetHeight || 0), bottom: scrollY + innerHeight - (innerWidth <= 820 ? 78 : 0) })
   const formBusy = () => form?.contains(document.activeElement)
 
